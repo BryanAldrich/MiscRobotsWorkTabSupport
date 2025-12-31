@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <OutputType>Library</OutputType>
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>False</AppendTargetFrameworkToOutputPath>
@@ -21,17 +21,16 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Runtime.InteropServices.RuntimeInformation" />
     <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="WorkTab, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\workshop\content\294100\725219116\1.4\Assemblies\WorkTab.dll</HintPath>
+    <Reference Include="WorkTab">
+      <HintPath>..\..\..\..\..\workshop\content\294100\3453549086\1.6\Assemblies\WorkTab.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref">
-      <Version>1.6.4489-beta</Version>
+      <Version>1.6.4633</Version>
     </PackageReference>
     <PackageReference Include="Lib.Harmony">
-      <Version>2.3.6</Version>
+      <Version>2.4.2</Version>
     </PackageReference>
   </ItemGroup>
   <PropertyGroup>
@@ -39,6 +38,6 @@
     <RunAnalyzersDuringBuild>False</RunAnalyzersDuringBuild>
   </PropertyGroup>
   <Target Name="CopyOutput" AfterTargets="PostBuildEvent">
-    <Exec Command="copy &quot;$(TargetDir)\$(AssemblyName).dll&quot; &quot;$(ProjectDir)\..\1.6\Assemblies&quot;"/>
+    <Exec Command="copy &quot;$(TargetDir)\$(AssemblyName).dll&quot; &quot;$(ProjectDir)\..\1.6\Assemblies&quot;" />
   </Target>
 </Project>

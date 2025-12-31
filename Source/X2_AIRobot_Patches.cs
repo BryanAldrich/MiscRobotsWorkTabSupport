@@ -58,16 +58,14 @@ namespace MiscRobotsWorkTabSupport
 #pragma warning disable CS0219 // Variable is assigned but its value is never used
             int resultMethod = 0;
 #pragma warning restore CS0219 // Variable is assigned but its value is never used
-            bool cached = false;
+            if (_cache.TryGetValue((__instance.def.defName, workTypeDef.defName), out bool cachedValue))
+            {
+                __result = cachedValue;
+                return false;
+            }
+
             try
             {
-                if (_cache.TryGetValue((__instance.def.defName, workTypeDef.defName), out bool cachedValue))
-                {
-                    cached = true;
-                    __result = cachedValue;
-                    return false;
-                }
-
                 var thingDef = __instance.def as X2_ThingDef_AIRobot;
 
                 int numRequiredSkills = workTypeDef.relevantSkills?.Count ?? 0;
@@ -161,21 +159,19 @@ namespace MiscRobotsWorkTabSupport
             }
             finally
             {
-                if (!cached)
-                    _cache.Add((__instance.def.defName, workTypeDef.defName), __result);
-#if DEBUG
-                if (!_debug.ContainsKey((__instance.def.defName, workTypeDef.defName)))
-                {
-                    Log.Message($"{__instance.def.defName} - {workTypeDef.defName} - CanWork:{__result} - ResultMethod:{resultMethod}");
-                    _debug.Add((__instance.def.defName, workTypeDef.defName), __result);
-                }
-#endif
+                _cache.Add((__instance.def.defName, workTypeDef.defName), __result);
+//#if DEBUG
+//                if (!_debug.TryAdd((__instance.def.defName, workTypeDef.defName), __result))
+//                {
+//                    Log.Message($"{__instance.def.defName} - {workTypeDef.defName} - CanWork:{__result} - ResultMethod:{resultMethod}");
+//                }
+//#endif
             }
         }
 
-#if DEBUG
-        readonly static Dictionary<(string, string), bool> _debug = [];
-#endif
+//#if DEBUG
+//        readonly static Dictionary<(string, string), bool> _debug = [];
+//#endif
     }
 
     [HarmonyPatch(typeof(Pawn), "WorkTypeIsDisabled")]
@@ -203,19 +199,10 @@ namespace MiscRobotsWorkTabSupport
         {
             if (__instance is X2_AIRobot x)
             {
-                __result = [.. __result.Union(DefDatabase<WorkTypeDef>.AllDefs.Where(a => !x.CanDoWorkType(a)))];
+                __result = [.. DefDatabase<WorkTypeDef>.AllDefs.Where(a => !x.CanDoWorkType(a))];
                 //Log.Message($"GetDisabledWorkTypes - {x.def.defName} -- {__result.Join(a => a.defName)}");
             }
             return __result;
-        }
-    }
-
-    //[HarmonyPatch(typeof(X2_AIRobot), "SpawnSetup")]
-    public static class X2_AIRobot_SpawnSetup
-    {
-        //[HarmonyPostfix]
-        static void Postfix(Map map, bool respawningAfterLoad)
-        {
         }
     }
 
@@ -235,7 +222,7 @@ namespace MiscRobotsWorkTabSupport
                 typeof(X2_AIRobot).GetMethod("SetSkills", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(__instance, [false]);
 
                 __instance.story ??= new Pawn_StoryTracker(__instance);
-                __instance.story.traits.GainTrait(new Trait(DefOfs.AIRobot_BaseTrait, 1, true));
+                __instance.story.traits.GainTrait(new Trait(DefOfs.AIRobot_BaseTrait, 1, true), suppressConflicts: true);
 
                 __instance.story.bodyType = BodyTypeDefOf.Male;
 
@@ -253,10 +240,8 @@ namespace MiscRobotsWorkTabSupport
                     __instance.timetable.SetAssignment(i, TimeAssignmentDefOf.Work);
 
                 if (__instance.workSettings == null || __instance.workSettings is X2_AIRobot_Pawn_WorkSettings)
-                {
                     __instance.workSettings = new Pawn_WorkSettings(__instance);
-                    __instance.workSettings.EnableAndInitializeIfNotAlreadyInitialized();
-                }
+                __instance.workSettings.EnableAndInitializeIfNotAlreadyInitialized();
 
 #if DEBUG
                 Log.Message(__instance.workSettings.DebugString());
@@ -276,11 +261,11 @@ namespace MiscRobotsWorkTabSupport
             {
                 if (pawn is X2_AIRobot p)
                 {
-                    if (pawn.WorkTagIsDisabled(giver.def.workTags))
+                    if (p.WorkTagIsDisabled(giver.def.workTags))
                         __result = false;
-                    else if (giver.ShouldSkip(pawn))
+                    else if (giver.ShouldSkip(p))
                         __result = false;
-                    else if (giver.MissingRequiredCapacity(pawn) != null)
+                    else if (giver.MissingRequiredCapacity(p) != null)
                         __result = false;
                     else
                         __result = true;

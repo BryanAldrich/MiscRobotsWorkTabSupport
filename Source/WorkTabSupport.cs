@@ -19,17 +19,23 @@ namespace MiscRobotsWorkTabSupport
     {
         private const int TopMargin = 12;
 
-        private MainTabWindow_PawnTable pawnTab;
+        private readonly MainTabWindow_PawnTable pawnTab;
 
-        protected IEnumerable<Pawn> colonists => PlayerPawnsDisplayOrderUtility.InOrder(Find.CurrentMap.mapPawns.FreeColonists);
-        
+        protected IEnumerable<Pawn> colonists
+        {
+            get
+            {
+                return PlayerPawnsDisplayOrderUtility.InOrder(Find.CurrentMap.mapPawns.FreeColonists);
+            }
+        }
+
         protected IEnumerable<Pawn> robots
         {
             get
             {
                 foreach (X2_Building_AIRobotRechargeStation item in Find.CurrentMap.listerBuildings.AllBuildingsColonistOfClass<X2_Building_AIRobotRechargeStation>())
                 {
-                    if (item != null && item.Spawned && !item.Destroyed && item.GetRobot != null)
+                    if (item?.Spawned == true && !item.Destroyed && item.GetRobot != null)
                     {
                         yield return item.GetRobot;
                     }
@@ -67,10 +73,7 @@ namespace MiscRobotsWorkTabSupport
             Type workTab = typeof(MainTabWindow_Work);
             try
             {
-                ((Action)(() =>
-                {
-                    workTab = typeof(WorkTab.MainTabWindow_WorkTab);
-                }))();
+                ((Action)(() => workTab = typeof(WorkTab.MainTabWindow_WorkTab)))();
             }
             catch (TypeLoadException) { }
             catch (Exception e) { Log.Error($"MiscRobotsWorkTabSupport: Error when trying to load Fluffy's WorkTab - {AllErrorMessages(e)}"); }
@@ -82,17 +85,19 @@ namespace MiscRobotsWorkTabSupport
         {
             string[] tabs;
             {
-                List<string> tabList = new List<string>();
+                List<string> tabList = [];
                 int curTab = ColonistsTabIndex + 1;
                 tabList.Add("MRWTS_ColonistsOnlyShort".Translate());
-                
+
                 if (robots.Any())
                 {
                     tabList.Add("MRWTS_AIRobotsOnlyShort".Translate());
                     RobotsTabIndex = curTab++;
                 }
                 else
+                {
                     RobotsTabIndex = -1;
+                }
 
                 //if (animals.Any())
                 //{
@@ -110,7 +115,7 @@ namespace MiscRobotsWorkTabSupport
                 //else
                 //    MechanoidsTabIndex = -1;
 
-                tabs = tabList.ToArray();
+                tabs = [.. tabList];
 
                 if (currentTabIndex >= tabs.Length)
                     currentTabIndex = tabs.Length - 1;
@@ -126,7 +131,7 @@ namespace MiscRobotsWorkTabSupport
                 lastTabIndex = currentTabIndex;
 
                 var setDirtyMethod = typeof(MainTabWindow_PawnTable).GetMethod("SetDirty", BindingFlags.Instance | BindingFlags.NonPublic);
-                setDirtyMethod.Invoke(pawnTab, new object[] { });
+                setDirtyMethod.Invoke(pawnTab, []);
             }
             pawnTab.DoWindowContents(rect);
 
@@ -160,8 +165,8 @@ namespace MiscRobotsWorkTabSupport
             var tableDef = pawnTable.GetType().GetProperty("PawnTableDef", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(pawnTable, null) as PawnTableDef;
             var bottomSpace = (float)pawnTable.GetType().GetProperty("ExtraBottomSpace", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(pawnTable, null);
             var topSpace = (float)pawnTable.GetType().GetProperty("ExtraTopSpace", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(pawnTable, null);
-            
-            return new PawnTable(tableDef, () => pawnsFunc, UI.screenWidth - (int)(this.Margin * 2f), (int)(UI.screenHeight - 35 - bottomSpace - topSpace - this.Margin * 2f));
+
+            return new PawnTable(tableDef, () => pawnsFunc, UI.screenWidth - (int)(this.Margin * 2f), (int)(UI.screenHeight - 35 - bottomSpace - topSpace - (this.Margin * 2f)));
         }
 
         public override void Notify_ResolutionChanged()
@@ -184,10 +189,10 @@ namespace MiscRobotsWorkTabSupport
         {
             base.PostOpen();
 
-            var setDirtyMethod = typeof(MainTabWindow_PawnTable).GetMethod("SetDirty", BindingFlags.Instance | BindingFlags.NonPublic);
-            setDirtyMethod.Invoke(pawnTab, new object[] { });
+            //var setDirtyMethod = typeof(MainTabWindow_PawnTable).GetMethod("SetDirty", BindingFlags.Instance | BindingFlags.NonPublic);
+            //setDirtyMethod.Invoke(pawnTab, []);
 
-            Find.World.renderer.wantedMode = WorldRenderMode.None;
+            //Find.World.renderer.wantedMode = WorldRenderMode.None;
         }
 
         public override Vector2 RequestedTabSize

@@ -20,6 +20,11 @@
             <xpath>/Defs/ThingDef[defName = "AIRobot_Hauler"]/robotSkills</xpath>
           </match>
         </li>
+
+        <li Class="PatchOperationRemove">
+            <xpath>/Defs/ThingDef[@ParentName = "Base_X2_AIRobot"]/race/mechEnabledWorkTypes</xpath>
+        </li>
+
         <li Class="PatchOperationRemove">
           <xpath>/Defs/ThingDef[defName = "AIRobot_Cleaner"]/robotSkills</xpath>
         </li>
