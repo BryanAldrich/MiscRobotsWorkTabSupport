@@ -8,10 +8,10 @@
     <match Class="PatchOperationSequence">
       <operations>
         <li Class="PatchOperationRemove">
-          <xpath>/Defs/ThingDef[@Name = "AIRobot_Bot"]/robotSkills</xpath>
+          <xpath>Defs/ThingDef[@Name = "AIRobot_Bot"]/robotSkills</xpath>
         </li>
         <li Class="PatchOperationAdd">
-          <xpath>/Defs/ThingDef[defName = "AIRobot_GardenerBot"]</xpath>
+          <xpath>Defs/ThingDef[defName = "AIRobot_GardenerBot"]</xpath>
           <value>
             <robotSkills>
               <li>
@@ -28,7 +28,7 @@
           </value>
         </li>
         <li Class="PatchOperationAdd">
-          <xpath>/Defs/ThingDef[defName = "AIRobot_CraftingBot"]</xpath>
+          <xpath>Defs/ThingDef[defName = "AIRobot_CraftingBot"]</xpath>
           <value>
             <robotSkills>
               <li>
@@ -45,7 +45,7 @@
           </value>
         </li>
         <li Class="PatchOperationAdd">
-          <xpath>/Defs/ThingDef[defName = "AIRobot_MiningBot"]</xpath>
+          <xpath>Defs/ThingDef[defName = "AIRobot_MiningBot"]</xpath>
           <value>
             <robotSkills>
               <li>
@@ -57,7 +57,7 @@
           </value>
         </li>
         <li Class="PatchOperationAdd">
-          <xpath>/Defs/ThingDef[defName = "AIRobot_ConstructionBot"]</xpath>
+          <xpath>Defs/ThingDef[defName = "AIRobot_ConstructionBot"]</xpath>
           <value>
             <robotSkills>
               <li>
@@ -69,7 +69,7 @@
           </value>
         </li>
         <li Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName = "AIRobot_MedBot"]</xpath>
+            <xpath>Defs/ThingDef[defName = "AIRobot_MedBot"]</xpath>
             <value>
                 <robotSkills>
                     <li>

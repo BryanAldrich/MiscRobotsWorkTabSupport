@@ -9,13 +9,13 @@
         <match Class="PatchOperationSequence">
             <operations>
                 <li Class="PatchOperationRemove">
-                    <xpath>/Defs/ThingDef[@ParentName = "AIRobot_Bot"]/robotSkills</xpath>
+                    <xpath>Defs/ThingDef[@ParentName = "AIRobot_Bot"]/robotSkills</xpath>
                 </li>
 
                 <li Class="PatchOperationConditional">
-                    <xpath>/Defs/ThingDef[defName = "AIRobot_GardenerBot"]/robotSkills</xpath>
+                    <xpath>Defs/ThingDef[defName = "AIRobot_GardenerBot"]/robotSkills</xpath>
                     <match Class="PatchOperationAdd">
-                        <xpath>/Defs/ThingDef[defName = "AIRobot_GardenerBot"]/robotSkills</xpath>
+                        <xpath>Defs/ThingDef[defName = "AIRobot_GardenerBot"]/robotSkills</xpath>
                         <value>
                             <li>
                                 <skillDef>Cooking</skillDef>
@@ -27,7 +27,7 @@
                 </li>
 
                 <li Class="PatchOperationAdd">
-                    <xpath>/Defs/ThingDef[defName = "AIRobot_ERBot"]</xpath>
+                    <xpath>Defs/ThingDef[defName = "AIRobot_ERBot"]</xpath>
                     <value>
                         <robotSkills>
                             <li>
@@ -39,7 +39,7 @@
                     </value>
                 </li>
                 <li Class="PatchOperationAdd">
-                    <xpath>/Defs/ThingDef[defName = "AIRobot_AnalysisBot"]</xpath>
+                    <xpath>Defs/ThingDef[defName = "AIRobot_AnalysisBot"]</xpath>
                     <value>
                         <robotSkills>
                             <li>
@@ -56,7 +56,7 @@
                         <li>Rimatomics</li>
                     </mods>
                     <match Class="PatchOperationAdd">
-                        <xpath>/Defs/ThingDef[defName = "AIRobot_AtomicBot"]</xpath>
+                        <xpath>Defs/ThingDef[defName = "AIRobot_AtomicBot"]</xpath>
                         <value>
                             <robotSkills>
                                 <li>
@@ -78,7 +78,7 @@
                         <li>RimBees</li>
                     </mods>
                     <match Class="PatchOperationAdd">
-                        <xpath>/Defs/ThingDef[defName = "AIRobot_BeekeeperBot"]</xpath>
+                        <xpath>Defs/ThingDef[defName = "AIRobot_BeekeeperBot"]</xpath>
                         <value>
                             <robotSkills>
                                 <li>
@@ -100,7 +100,7 @@
                         <li>Vanilla Fishing Expanded</li>
                     </mods>
                     <match Class="PatchOperationAdd">
-                        <xpath>/Defs/ThingDef[defName = "AIRobot_FisherBot"]</xpath>
+                        <xpath>Defs/ThingDef[defName = "AIRobot_FisherBot"]</xpath>
                         <value>
                             <robotSkills>
                                 <li>

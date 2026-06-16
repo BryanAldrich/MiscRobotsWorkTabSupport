@@ -1,55 +1,65 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Misc. Robots</li>
-      <!-- https://steamcommunity.com/sharedfiles/filedetails/?id=724602224 -->
-    </mods>
-    <match Class="PatchOperationSequence">
-      <operations>
-        <li Class="PatchOperationAdd">
-          <xpath>/Defs/TraitDef[defName = "AIRobot_BaseTrait"]</xpath>
-          <value>
-            <disabledWorkTags>Social, Artistic</disabledWorkTags>
-          </value>
-        </li>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Misc. Robots</li>
+			<!-- https://steamcommunity.com/sharedfiles/filedetails/?id=724602224 -->
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/TraitDef[defName = "AIRobot_BaseTrait"]</xpath>
+					<value>
+						<disabledWorkTags>Social, Artistic</disabledWorkTags>
+					</value>
+				</li>
 
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName = "AIRobot_Hauler"]/robotSkills</xpath>
-          <match Class="PatchOperationRemove">
-            <xpath>/Defs/ThingDef[defName = "AIRobot_Hauler"]/robotSkills</xpath>
-          </match>
-        </li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName = "AIRobot_Hauler"]/robotSkills</xpath>
+					<match Class="PatchOperationRemove">
+						<xpath>Defs/ThingDef[defName = "AIRobot_Hauler"]/robotSkills</xpath>
+					</match>
+				</li>
 
-        <li Class="PatchOperationRemove">
-            <xpath>/Defs/ThingDef[@ParentName = "Base_X2_AIRobot"]/race/mechEnabledWorkTypes</xpath>
-        </li>
+				<li Class="PatchOperationRemove">
+					<xpath>Defs/ThingDef[@ParentName = "Base_X2_AIRobot"]/race/mechEnabledWorkTypes</xpath>
+				</li>
 
-        <li Class="PatchOperationRemove">
-          <xpath>/Defs/ThingDef[defName = "AIRobot_Cleaner"]/robotSkills</xpath>
-        </li>
+				<li Class="PatchOperationRemove">
+					<xpath>Defs/ThingDef[defName = "AIRobot_Cleaner"]/robotSkills</xpath>
+				</li>
 
-        <li Class="PatchOperationAttributeSet">
-          <xpath>/Defs/ThinkTreeDef[defName = "X2_AIRobot"]/thinkRoot/subNodes/li[@Class="ThinkNode_PrioritySorter"]/subNodes/li[@Class="AIRobot.X2_JobGiver_Work"]</xpath>
-          <attribute>Class</attribute>
-          <value>RimWorld.JobGiver_Work</value>
-        </li>
+				<li Class="PatchOperationInsert">
+					<xpath>Defs/ThinkTreeDef[defName = "X2_AIRobot"]/thinkRoot/subNodes/li[@Class="ThinkNode_PrioritySorter"]/subNodes/li[@Class="AIRobot.X2_JobGiver_Work"]</xpath>
+					<order>Prepend</order>
+					<value>
+						<li Class="RimWorld.JobGiver_Work">
+							<emergency>true</emergency>
+						</li>
+					</value>
+				</li>
 
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/ThingDef[@Name = "Base_X2_AIRobot"]/race/intelligence</xpath>
-          <value>
-            <intelligence>ToolUser</intelligence>
-          </value>
-        </li>
+				<li Class="PatchOperationAttributeSet">
+					<xpath>Defs/ThinkTreeDef[defName = "X2_AIRobot"]/thinkRoot/subNodes/li[@Class="ThinkNode_PrioritySorter"]/subNodes/li[@Class="AIRobot.X2_JobGiver_Work"]</xpath>
+					<attribute>Class</attribute>
+					<value>RimWorld.JobGiver_Work</value>
+				</li>
 
-        <li Class="PatchOperationAdd">
-          <xpath>Defs/BodyPartDef[defName="AIRobot_Spine"]/tags</xpath>
-          <value>
-            <li>ManipulationLimbSegment</li>
-            <li>ManipulationLimbDigit</li>
-          </value>
-        </li>
-      </operations>
-    </match>
-  </Operation>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[@Name = "Base_X2_AIRobot"]/race/intelligence</xpath>
+					<value>
+						<intelligence>ToolUser</intelligence>
+					</value>
+				</li>
+
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/BodyPartDef[defName="AIRobot_Spine"]/tags</xpath>
+					<value>
+						<li>ManipulationLimbSegment</li>
+						<li>ManipulationLimbDigit</li>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
 </Patch>

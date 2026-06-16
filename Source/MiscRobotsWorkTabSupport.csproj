@@ -4,7 +4,6 @@
     <OutputType>Library</OutputType>
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>False</AppendTargetFrameworkToOutputPath>
-    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <IsPublishable>False</IsPublishable>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
@@ -27,10 +26,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref">
-      <Version>1.6.4633</Version>
+      <Version>1.6.*</Version>
     </PackageReference>
     <PackageReference Include="Lib.Harmony">
-      <Version>2.4.2</Version>
+      <Version>2.4.*</Version>
     </PackageReference>
   </ItemGroup>
   <PropertyGroup>

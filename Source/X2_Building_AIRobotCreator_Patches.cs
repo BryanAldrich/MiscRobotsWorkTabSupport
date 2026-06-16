@@ -29,6 +29,7 @@ namespace MiscRobotsWorkTabSupport
                 , fixedBiologicalAge: 0f
                 , fixedChronologicalAge: 0f
                 , fixedGender: Gender.None
+                , forcedTraits: [DefOfs.AIRobot_BaseTrait]
                 );
 
             X2_AIRobot x2_AIRobot = (X2_AIRobot)PawnGenerator.GeneratePawn(request);
@@ -44,7 +45,7 @@ namespace MiscRobotsWorkTabSupport
 
             __result = (X2_AIRobot)X2_Building_AIRobotCreator.Spawn(x2_AIRobot, position, map);
 
-            x2_AIRobot.story.traits.GainTrait(new Trait(DefOfs.AIRobot_BaseTrait, 1, true), true);
+            //x2_AIRobot.story.traits.GainTrait(new Trait(DefOfs.AIRobot_BaseTrait, 1, true), true);
 
             if (x2_AIRobot.workSettings == null || x2_AIRobot.workSettings is X2_AIRobot_Pawn_WorkSettings)
                 x2_AIRobot.workSettings = new Pawn_WorkSettings(x2_AIRobot);

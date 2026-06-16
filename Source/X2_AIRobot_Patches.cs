@@ -257,9 +257,10 @@ namespace MiscRobotsWorkTabSupport
         [HarmonyPrefix]
         static bool Prefix(Pawn pawn, WorkGiver giver, ref bool __result)
         {
+            var p = pawn as X2_AIRobot;
             try
             {
-                if (pawn is X2_AIRobot p)
+                if (p is not null)
                 {
                     if (p.WorkTagIsDisabled(giver.def.workTags))
                         __result = false;
@@ -275,7 +276,8 @@ namespace MiscRobotsWorkTabSupport
             finally
             {
 #if DEBUG
-                Log.Message($"Checking {pawn.def.defName} - {giver.def.defName} -- __result {__result}.");
+                if (p is not null)
+                    Log.Message($"Checking {pawn.def.defName} - {giver.def.defName} -- __result {__result}.");
 #endif
             }
 
