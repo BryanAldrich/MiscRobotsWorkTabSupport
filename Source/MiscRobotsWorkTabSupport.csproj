@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <OutputType>Library</OutputType>
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>False</AppendTargetFrameworkToOutputPath>
@@ -17,26 +17,25 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\..\workshop\content\294100\724602224\1.6\Assemblies\AIRobot.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Runtime.InteropServices.RuntimeInformation" />
-    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="UnityStubs">
+      <HintPath>..\..\..\UnityStubs.dll</HintPath>
+    </Reference>
     <Reference Include="WorkTab">
       <HintPath>..\..\..\..\..\workshop\content\294100\3453549086\1.6\Assemblies\WorkTab.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref">
-      <Version>1.6.*</Version>
+      <Version>1.7.*-*</Version>
     </PackageReference>
     <PackageReference Include="Lib.Harmony">
-      <Version>2.4.*</Version>
+      <Version>3.0.0-rc.2</Version>
     </PackageReference>
   </ItemGroup>
   <PropertyGroup>
-    <!--<PostBuildEvent>copy "$(TargetDir)\$(AssemblyName).dll" "$(ProjectDir)\..\1.6\Assemblies"</PostBuildEvent>-->
     <RunAnalyzersDuringBuild>False</RunAnalyzersDuringBuild>
   </PropertyGroup>
   <Target Name="CopyOutput" AfterTargets="PostBuildEvent">
-    <Exec Command="copy &quot;$(TargetDir)\$(AssemblyName).dll&quot; &quot;$(ProjectDir)\..\1.6\Assemblies&quot;" />
+    <Exec Command="copy &quot;$(TargetDir)\$(AssemblyName).dll&quot; &quot;$(ProjectDir)..\1.7\Assemblies&quot;" />
   </Target>
 </Project>
